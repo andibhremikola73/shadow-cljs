@@ -11,13 +11,7 @@
     [shadow.cljs.devtools.client.hud :as hud]
     ))
 
-(defonce active-modules-ref
-  (volatile! #{}))
-
 (defonce repl-ns-ref (atom nil))
-
-(defn module-loaded [name]
-  (vswap! active-modules-ref conj (keyword name)))
 
 (defonce socket-ref (volatile! nil))
 
@@ -46,9 +40,6 @@
   ;; but not as a separate file
   (or (= goog-base-rc resource-id)
       (goog-is-loaded? output-name)))
-
-(defn module-is-active? [module]
-  (contains? @active-modules-ref module))
 
 (defn script-eval [code]
   (js/goog.globalEval code))
@@ -137,7 +128,7 @@
                    (filter
                      (fn [{:keys [module] :as rc}]
                        (or (= "js" env/module-format)
-                           (module-is-active? module))))
+                           (env/module-is-active? module))))
                    ;; don't reload namespaces that have ^:dev/never-reload meta
                    (remove (fn [{:keys [ns]}]
                              (contains? (:never-load reload-info) ns)))
