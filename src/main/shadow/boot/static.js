@@ -1,7 +1,7 @@
 var SHADOW_ENV = $CLJS.SHADOW_ENV = (function() {
     var env = {};
 
-    var loadedFiles = {};
+    var loadedFiles = env.loadedFiles = {};
 
     env.setLoaded = function(name) {
         loadedFiles[name] = true;
