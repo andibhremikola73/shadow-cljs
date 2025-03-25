@@ -39,10 +39,11 @@
         (when (seq files-to-require)
           (env/do-js-reload
             msg
-            #(doseq [src files-to-require]
-               (env/before-load-src src)
-               (closure-import src))
-            ))))))
+            (fn [next]
+              (doseq [src files-to-require]
+                (env/before-load-src src)
+                (closure-import src))
+              (next))))))))
 
 (def client-info
   {:host :node
